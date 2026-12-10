@@ -105,9 +105,8 @@ class ItemListenerImplTest {
 
     private static Path generateSelfSignedKeystore(Path tempDir, char[] password) throws Exception {
         Path keystorePath = tempDir.resolve("selfsigned.p12");
-        boolean isWindows = System.getProperty("os.name", "")
-                .toLowerCase(Locale.ROOT)
-                .contains("win");
+        boolean isWindows =
+                System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win");
         Path keytool = Path.of(System.getProperty("java.home"), "bin", isWindows ? "keytool.exe" : "keytool");
 
         Process process = new ProcessBuilder(List.of(
